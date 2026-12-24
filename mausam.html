@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>कल का मौसम कैसा रहेगा? लखनऊ, उत्तर प्रदेश</title>
+<meta name="description" content="कल का मौसम कैसा रहेगा? लखनऊ में कल का तापमान, बारिश की संभावना और 7 दिन का पूर्वानुमान हिंदी में देखें।">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Outfit,system-ui,sans-serif;color:#fff;min-height:100vh;padding:24px 16px;background:#123;transition:background .8s}
+#fx{position:fixed;z-index:2;inset:0;pointer-events:none;overflow:hidden}
+#fx i{position:absolute;top:-10vh;animation:fall linear infinite}
+#fx.rain i{width:2px;height:22px;background:#cfe8ff80}
+#fx.snow i{width:7px;height:7px;border-radius:50%;background:#fffc}
+#fx.stars i{width:3px;height:3px;border-radius:50%;background:#fff;animation:blink ease-in-out infinite}
+@keyframes fall{to{transform:translateY(120vh)}}
+@keyframes blink{50%{opacity:.15}}
+main{position:relative;max-width:960px;margin:auto;display:grid;gap:16px}
+form{display:flex;flex-wrap:wrap;gap:8px}
+input,button{font:inherit;padding:14px 20px;border:0;border-radius:40px}
+input{flex:1 1 220px;background:#fff;color:#123}
+button{cursor:pointer;background:#ffc93c;color:#231a00;font-weight:600}
+#gps{background:#ffffff30;color:#fff}
+.glass{background:#ffffff1c;border:1px solid #ffffff38;border-radius:28px;padding:24px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.hero{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+#temp{font-size:clamp(6rem,24vw,11rem);font-weight:200;line-height:1}
+#icon{font-size:clamp(6rem,22vw,10rem);animation:float 4s ease-in-out infinite;filter:drop-shadow(0 16px 24px #0006)}
+@keyframes float{50%{transform:translateY(-14px)}}
+h1{font-size:1.6rem;font-weight:600}
+h2{font-size:1.1rem;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.grid .glass{padding:16px}
+.grid b{display:block;font-size:1.7rem;font-weight:600}
+#hours{display:flex;gap:10px;overflow-x:auto}
+#hours div{flex:0 0 72px;text-align:center;padding:10px 0;border-radius:40px;background:#ffffff18;line-height:2}
+.day{display:grid;grid-template-columns:1fr auto 90px;gap:12px;padding:10px 0;border-bottom:1px solid #fff2}
+.day span:last-child{text-align:right}
+footer{text-align:center;font-size:.85rem;opacity:.8}
+a{color:inherit}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}#fx.rain,#fx.snow{display:none}}
+body{color:#10243e;background:#eef4fb}
+.glass{background:#fff;border:1px solid #d8e4f2;box-shadow:0 8px 24px #1b4a7a14;backdrop-filter:none}
+.hero{color:#fff;position:relative;overflow:hidden;padding-bottom:110px;background:linear-gradient(160deg,var(--a,#1464b4),var(--b,#3f95d8));border:0;text-shadow:0 1px 6px #0007}
+.hero>*{position:relative}
+.hero>svg{position:absolute;left:0;bottom:0;width:100%;height:110px}
+#hours div{background:#eaf2fc}
+.day{border-color:#d8e4f2}
+input{border:2px solid #b9d0ea}
+button{background:#ff9f1c;color:#211200}
+#gps{background:#124b86;color:#fff}
+article{line-height:1.8}article h2{margin:20px 0 6px;color:#124b86;font-size:1.25rem}article h1{color:#124b86;line-height:1.4}
+#kal{font-size:1.15rem;background:#fff3dc;border-left:6px solid #ff9f1c;padding:14px;border-radius:8px;margin:12px 0}
+#anim{display:block;width:100%;height:clamp(150px,30vw,240px);border-radius:28px}
+.sun{transform-origin:130px 70px;animation:spin 20s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.c1{animation:drift 26s linear infinite}.c2{animation:drift 40s -18s linear infinite}@keyframes drift{from{transform:translateX(-120px)}to{transform:translateX(980px)}}
+.dr{animation:drip .8s linear infinite}@keyframes drip{to{transform:translate(-20px,100px);opacity:0}}
+.walk{animation:walk 14s linear infinite}@keyframes walk{from{transform:translateX(-120px)}to{transform:translateX(970px)}}
+.l1,.l2{transform-origin:40px 185px;animation:step .7s ease-in-out infinite alternate}.l2{animation-direction:alternate-reverse}@keyframes step{from{transform:rotate(-18deg)}to{transform:rotate(18deg)}}
+main,#out{grid-template-columns:minmax(0,1fr)}
+#out>*,article{min-width:0;overflow-wrap:anywhere}
+#anim{height:auto;aspect-ratio:4/1}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:600px){body{padding:12px 10px}.glass{padding:16px;border-radius:20px}.hero{padding-bottom:100px;justify-content:center;text-align:center}form button{flex:1 1 40%}input{flex-basis:100%}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}article h1{font-size:1.35rem}#anim{border-radius:18px}}
+</style>
+</head>
+<body>
+<div id="fx"></div>
+<main>
+<form id="f">
+<input id="city" placeholder="Sheher ka naam likhein" aria-label="Sheher ka naam" required>
+<button>Mausam dekhein</button>
+<button type="button" id="gps">📍 Meri location</button>
+</form>
+<svg id="anim" viewBox="0 0 960 240" preserveAspectRatio="xMidYMid slice" role="img" aria-label="बादल, बारिश और छाता लिए चलता आदमी">
+<rect width="960" height="240" fill="#bfe3ff"/>
+<g class="sun"><circle cx="130" cy="70" r="34" fill="#ffb627"/><circle cx="130" cy="70" r="50" fill="none" stroke="#ffb627" stroke-width="10" stroke-dasharray="8 18"/></g>
+<g fill="#fff"><g class="c1"><g transform="translate(0 30)"><path d="M20 50a22 22 0 0 1 8-42 30 30 0 0 1 56 6 19 19 0 0 1 2 36z"/></g></g><g class="c2"><g transform="translate(0 75) scale(.7)"><path d="M20 50a22 22 0 0 1 8-42 30 30 0 0 1 56 6 19 19 0 0 1 2 36z"/></g></g></g>
+<g fill="#6f8fae" transform="translate(560 25) scale(1.7)"><path d="M20 50a22 22 0 0 1 8-42 30 30 0 0 1 56 6 19 19 0 0 1 2 36z"/></g>
+<g stroke="#1673d1" stroke-width="4" stroke-linecap="round"><path class="dr" style="animation-delay:-0.00s" d="M560 92l-4 12"/><path class="dr" style="animation-delay:-0.17s" d="M586 92l-4 12"/><path class="dr" style="animation-delay:-0.34s" d="M612 92l-4 12"/><path class="dr" style="animation-delay:-0.51s" d="M638 92l-4 12"/><path class="dr" style="animation-delay:-0.68s" d="M664 92l-4 12"/><path class="dr" style="animation-delay:-0.85s" d="M690 92l-4 12"/><path class="dr" style="animation-delay:-1.02s" d="M716 92l-4 12"/></g>
+<path fill="#5fae6b" d="M0 180Q200 130 450 180T960 165V240H0Z"/><rect y="205" width="960" height="35" fill="#46566b"/>
+<g class="walk"><g stroke="#10243e" stroke-width="7" stroke-linecap="round" fill="none"><path class="l1" d="M40 185l-12 30"/><path class="l2" d="M40 185l12 30"/><path d="M40 150v35M40 158l18 8V128"/></g><circle cx="40" cy="138" r="13" fill="#10243e"/><path fill="#ff7a1a" d="M8 128q50-55 100 0z"/></g>
+</svg>
+<p id="msg" role="status"></p>
+<div id="out" hidden style="display:grid;gap:16px">
+<section class="glass hero">
+<div><h2 id="place"></h2><p id="temp"></p><p id="desc"></p></div>
+<div id="icon"></div>
+<svg viewBox="0 0 960 110" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<path fill="#ffffff33" d="M0 75Q160 25 340 70T700 60T960 50V110H0Z"/>
+<path fill="#0b2745" d="M0 98H330V62h20V45q15-22 30 0v17h30V52q70-82 140 0v10h30V45q15-22 30 0v17h20v36h330v12H0ZM450 98h60V75q-30-42-60 0Z" fill-rule="evenodd"/>
+<g fill="#14513f"><circle cx="90" cy="84" r="20"/><circle cx="125" cy="90" r="15"/><circle cx="820" cy="84" r="21"/><circle cx="858" cy="92" r="14"/></g>
+</svg>
+</section>
+<section class="grid" id="stats"></section>
+<p id="aqi" class="glass"></p>
+<section class="glass"><h2>Agle 24 ghante</h2><div id="hours"></div></section>
+<section class="glass"><h2>Agle 7 din</h2><div id="days"></div></section>
+</div>
+<article class="glass">
+<h1>कल का मौसम कैसा रहेगा? लखनऊ, उत्तर प्रदेश</h1>
+<p id="kal" aria-live="polite">कल का अनुमान लोड हो रहा है…</p>
+<p>कल का मौसम पहले से पता हो तो दिन की योजना बनाना आसान हो जाता है। ऊपर वाले बॉक्स में लखनऊ के लिए कल का तापमान, बारिश की संभावना और पानी की अनुमानित मात्रा दिखाई देती है। यह अनुमान पेज खोलने पर नए डेटा से बनता है।</p>
+<h2>कल का तापमान कैसा रहेगा</h2>
+<p>न्यूनतम तापमान आम तौर पर सुबह के समय और अधिकतम दोपहर में रहता है। न्यूनतम कम हो तो सुबह निकलते समय गर्म कपड़े रखें। अधिकतम ज़्यादा हो तो पानी साथ रखें और तेज़ धूप से बचें।</p>
+<h2>कल पानी बरसेगा या नहीं</h2>
+<p>बारिश की संभावना का प्रतिशत बताता है कि पानी गिरने के आसार कितने हैं, यह नहीं कि कितनी देर गिरेगा। 60% या उससे ज़्यादा हो तो छाता या रेनकोट साथ रखना अच्छा है।</p>
+<h2>कल के मौसम के हिसाब से तैयारी</h2>
+<p><b>स्कूल और दफ़्तर:</b> कोहरा हो तो थोड़ा पहले निकलें और गाड़ी धीरे चलाएँ।</p>
+<p><b>किसान:</b> बारिश के आसार हों तो सिंचाई या दवा के छिड़काव से पहले अनुमान दोबारा देखें।</p>
+<p><b>यात्रा और समारोह:</b> निकलने से कुछ घंटे पहले ताज़ा अनुमान ज़रूर जाँचें, क्योंकि पूर्वानुमान बदल सकता है।</p>
+<h2>अक्सर पूछे जाने वाले सवाल</h2>
+<h3>कल का मौसम कैसा रहेगा?</h3><p>पीले बॉक्स में लखनऊ का कल का अनुमान देखें। दूसरे शहर के लिए ऊपर नाम खोजकर 7 दिन वाली सूची देखें।</p>
+<h3>क्या यह अनुमान पक्का है?</h3><p>नहीं, यह पूर्वानुमान है। आंधी, भारी बारिश या घने कोहरे की आधिकारिक चेतावनी के लिए भारत मौसम विज्ञान विभाग (IMD) देखें।</p>
+</article>
+<footer>Data: <a href="https://open-meteo.com/">Open-Meteo.com</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function info(c,day=1){
+  if(c<=1)return[day?"☀️":"🌙","Saaf aasman",day?["#1673d1","#5fb4ee"]:["#090d2b","#283a75"],day?"":"stars"];
+  if(c<=3)return[day?"⛅":"☁️","Baadal",day?["#3d6f9e","#7fa6c4"]:["#141b33","#3a4766"],""];
+  if(c<=48)return["🌫️","Kohra",["#4d5863","#8a949d"],""];
+  if(c<=67||(c>=80&&c<=82))return["🌧️","Baarish",["#1b2f45","#4a6a80"],"rain"];
+  if(c<=86)return["❄️","Barfbari",["#3f5b7c","#8ca6c2"],"snow"];
+  return["⛈️","Toofan aur bijli",["#1a1535","#514a7a"],"rain"];
+}
+function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
+function row(tag,parts,cls){const e=el(tag,"",cls);e.append(...parts);return e}
+function effect(type){
+  const fx=$("fx");fx.className=type;fx.replaceChildren();
+  if(!type)return;
+  for(let n=0;n<70;n++){
+    const i=el("i","");
+    i.style.left=Math.random()*100+"%";
+    if(type==="stars")i.style.top=Math.random()*100+"%";
+    i.style.animationDuration=(type==="rain"?.6+Math.random()*.5:type==="snow"?5+Math.random()*5:2+Math.random()*3)+"s";
+    i.style.animationDelay=-Math.random()*8+"s";
+    fx.append(i);
+  }
+}
+async function get(url){const r=await fetch(url);if(!r.ok)throw new Error();return r.json()}
+let latest=0;
+function start(){$("msg").textContent="Mausam la rahe hain…";$("out").hidden=true;$("out").style.display="none";return ++latest}
+async function show(id,lat,lon,label){
+  const w=await get(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,is_day&hourly=temperature_2m,weather_code,is_day&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max&timezone=auto`);
+  if(id!==latest)return;
+  const c=w.current,d=w.daily,h=w.hourly,[icon,text,[a,b],type]=info(c.weather_code,c.is_day);
+  $("place").textContent=label;
+  $("temp").textContent=Math.round(c.temperature_2m)+"°";
+  $("desc").textContent=text+", mehsoos "+Math.round(c.apparent_temperature)+"°C";
+  $("icon").textContent=icon;
+  const hero=document.querySelector(".hero");hero.style.setProperty("--a",a);hero.style.setProperty("--b",b);
+  $("aqi").textContent="हवा की गुणवत्ता लोड हो रही है…";
+  get(`https://air-quality-api.open-meteo.com/v1/air-quality?latitude=${lat}&longitude=${lon}&current=us_aqi,pm2_5`).then(q=>{if(id===latest)$("aqi").textContent=`🍃 हवा की गुणवत्ता (US AQI): ${q.current.us_aqi??"–"}, PM2.5: ${q.current.pm2_5??"–"} µg/m³`}).catch(()=>{if(id===latest)$("aqi").textContent="हवा की गुणवत्ता का डेटा नहीं मिला।"});
+  effect(type);
+  const stats=[["💧 Nami",c.relative_humidity_2m+"%"],["💨 Hawa",Math.round(c.wind_speed_10m)+" km/h"],["☔ Baarish ka chance",(d.precipitation_probability_max[0]??"–")+"%"],["🔆 UV index (max)",d.uv_index_max[0]??"–"],["🌅 Suryoday",d.sunrise[0].slice(11)],["🌇 Suryast",d.sunset[0].slice(11)]];
+  $("stats").replaceChildren(...stats.map(([k,v])=>row("div",[el("span",k),el("b",v)],"glass")));
+  const s=Math.max(0,h.time.findIndex(t=>t.slice(0,13)===c.time.slice(0,13)));
+  $("hours").replaceChildren(...h.time.slice(s,s+24).map((t,i)=>row("div",[el("span",t.slice(11)),el("br",""),el("span",info(h.weather_code[s+i],h.is_day[s+i])[0]),el("br",""),el("span",Math.round(h.temperature_2m[s+i])+"°")])));
+  $("days").replaceChildren(...d.time.map((t,i)=>row("div",[el("span",new Date(t+"T12:00").toLocaleDateString("hi-IN",{weekday:"long"})),el("span",info(d.weather_code[i])[0]),el("span",Math.round(d.temperature_2m_max[i])+"° / "+Math.round(d.temperature_2m_min[i])+"°")],"day")));
+  $("out").hidden=false;$("out").style.display="grid";
+  $("msg").textContent="";
+}
+function fail(id){if(id===latest)$("msg").textContent="Data nahi aa paya. Internet check karke dobara koshish karein."}
+async function search(name){
+  const id=start();
+  try{
+    const g=await get("https://geocoding-api.open-meteo.com/v1/search?count=1&name="+encodeURIComponent(name));
+    if(id!==latest)return;
+    if(!g.results){$("msg").textContent="Sheher nahi mila. English mein spelling check karein.";return}
+    const p=g.results[0];
+    await show(id,p.latitude,p.longitude,[p.name,p.admin1,p.country].filter(Boolean).join(", "));
+  }catch{fail(id)}
+}
+$("f").onsubmit=e=>{e.preventDefault();search($("city").value.trim())};
+$("gps").onclick=()=>{
+  const id=start(),no=()=>{if(id===latest)$("msg").textContent="Location nahi mili. Permission dein ya sheher ka naam likhein."};
+  if(!navigator.geolocation)return no();
+  navigator.geolocation.getCurrentPosition(p=>{if(id===latest)show(id,p.coords.latitude,p.coords.longitude,"Aapki location").catch(()=>fail(id))},no,{timeout:10000});
+};
+search("Lucknow");
+get("https://api.open-meteo.com/v1/forecast?latitude=26.8467&longitude=80.9462&daily=precipitation_probability_max,precipitation_sum,temperature_2m_max,temperature_2m_min&timezone=Asia%2FKolkata").then(w=>{
+  const d=w.daily,p=d.precipitation_probability_max[1];
+  const say=p==null?"बारिश की संभावना उपलब्ध नहीं है":p>=60?"पानी बरसने के आसार ज़्यादा हैं, छाता रखें":p>=30?"हल्की संभावना है, छाता साथ रखना ठीक रहेगा":"पानी बरसने के आसार कम हैं";
+  const date=new Date(d.time[1]+"T12:00").toLocaleDateString("hi-IN",{day:"numeric",month:"long"});
+  $("kal").textContent=`कल (${date}) लखनऊ में ${say}। संभावना ${p??"–"}%, अनुमानित बारिश ${d.precipitation_sum[1]} मिमी, तापमान ${Math.round(d.temperature_2m_min[1])}° से ${Math.round(d.temperature_2m_max[1])}°C।`;
+}).catch(()=>{$("kal").textContent="कल का अनुमान अभी नहीं मिल पाया। पेज दोबारा खोलें।"});
+</script>
+</body>
+</html>
